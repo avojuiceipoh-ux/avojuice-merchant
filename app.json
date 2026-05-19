@@ -1,30 +1,54 @@
 {
   "expo": {
-    "name": "merchant-app",
-    "slug": "merchant-app",
+    "name": "爱我果饮 商家端",
+    "slug": "avojuice-merchant",
+    "scheme": "avojuice-merchant",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#52c41a"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "my.avojuice.merchant",
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "需要蓝牙连接热敏打印机打印小票和制作单",
+        "NSBluetoothPeripheralUsageDescription": "需要蓝牙连接热敏打印机打印小票和制作单",
+        "UIBackgroundModes": ["bluetooth-central"]
+      }
     },
     "android": {
+      "package": "my.avojuice.merchant",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#52c41a"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      "with-rn-bluetooth-classic"
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
